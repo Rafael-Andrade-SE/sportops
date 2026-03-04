@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: sportops-db
+    environment:
+      POSTGRES_DB: sportops
+      POSTGRES_USER: sportops
+      POSTGRES_PASSWORD: sportops123
+    ports:
+      - "5432:5432"
+    volumes:
+      - sportops_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: sportops-app
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sportops
+      SPRING_DATASOURCE_USERNAME: sportops
+      SPRING_DATASOURCE_PASSWORD: sportops123
+      JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      JWT_EXPIRATION: 86400000
+    ports:
+      - "8080:8080"
+
+volumes:
+  sportops_data:
